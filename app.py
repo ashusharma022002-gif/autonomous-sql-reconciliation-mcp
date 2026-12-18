@@ -24,8 +24,11 @@ query = st.text_area("Enter Natural Language SQL or Reconciliation Prompt:", val
 if st.button("Execute Agent Workflow", type="primary"):
     with st.spinner("Running LangGraph reasoning & MCP tool calls..."):
         output = asyncio.run(execute_reconciliation_agent(query))
-        col1, col2 = st.columns(2)
+        st.divider()
+        col1, col2 = st.columns([1, 3])
         col1.metric("Reasoning Steps", output["reasoning_steps"])
-        col2.metric("MCP Tools Invoked", " → ".join(output["tools_used"]) or "None")
+        with col2:
+            st.markdown("**MCP Tools Invoked:**")
+            st.code(" → ".join(output["tools_used"]) or "None", language="text")
         st.divider()
         st.markdown(output["answer"])
