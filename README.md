@@ -50,4 +50,6 @@ An agentic AI system built with **Model Context Protocol (MCP)**, **LangGraph**,
    uvicorn api:app --reload
    ```
 ## Live Demo
-![Streamlit Reconciliation UI](screenshot/Streamlit%20app.png)
+![Streamlit Reconciliation UI - Overview](screenshot/Streamlit_app_1.png)
+![Streamlit Reconciliation UI - Audit Summary](screenshot/Streamlit_app_2.png)
+![Streamlit Reconciliation UI - Discrepancy Details](screenshot/Streamlit_app_3.png)
